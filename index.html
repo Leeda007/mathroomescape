@@ -619,7 +619,7 @@ function enterRoom(i){
 }
 const solved=()=>G.done.filter(Boolean).length;
 /* 보석: 한 번도 틀리지 않고 맞힌 문제마다 하나. 두 방의 것을 합쳐 엔딩 칭호를 정한다 */
-const RANKS=[[0,'🌱','새싹 마법사'],[10,'✨','반짝 마법사'],[18,'🌟','별빛 마법사'],[22,'👑','전설의 대마법사']];
+const RANKS=[[0,'🌱','새싹 마법사'],[6,'✨','반짝 마법사'],[14,'🌟','별빛 마법사'],[22,'👑','전설의 대마법사']];
 const gemCount=()=>G.rooms.reduce((s,r)=>s+r.gems.filter(Boolean).length,0);
 const nextRank=n=>RANKS.find(r=>r[0]>n);
 /* 앞으로 더 얻을 수 있는 보석: 아직 틀리지 않은 남은 문제 수 */
