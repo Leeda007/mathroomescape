@@ -216,6 +216,18 @@ header h2{font-size:clamp(18px,2.2vw,28px);white-space:nowrap}
 @media (max-width:900px){.step .pic.s{height:36px}.step .card{width:46px;height:52px;font-size:23px}.step>div>span[style]{font-size:19px!important}}
 @media (max-height:560px){.toto.side{height:17vh;bottom:1.5vh}#guide{width:64px;height:70px;margin:-6px 0 -14px}}
 
+/* 놀이 방법 화면의 칭호 기준표 */
+.ranks{font-size:clamp(14px,1.6vw,20px);line-height:1.4}.ranks b{color:#ffe9b0}
+.ranks ul{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px}
+.ranks li{background:#ffffff1f;border:1.5px solid #ffffff40;border-radius:99px;padding:5px 16px;white-space:nowrap}
+.ranks em{font-style:normal;color:#ffe08a;margin-left:4px}
+.ranks .king{background:linear-gradient(#ffe48a,#f7bd3a);border-color:#fff3c0;color:#3d2600}.ranks .king em{color:#7a3b00}
+.cover:has(.ranks) .toto.side{height:23vh}
+@media (max-height:560px){.cover:has(.ranks) .toto.side{height:15vh}.steps{flex-wrap:nowrap}.step{min-width:0}.cover:has(.ranks){gap:8px;padding:8px 16px}.cover:has(.ranks) h1{font-size:34px;line-height:1.2}.step{padding:8px 10px;gap:4px;font-size:16px;border-radius:22px}.step>div{height:66px}.step .obj{font-size:52px}.step>div>.pic{height:52px}
+  .ranks{font-size:14px}.ranks ul{margin-top:4px;gap:6px 8px;flex-wrap:nowrap}.ranks li{padding:3px 10px}.cover:has(.ranks) .big{padding:8px 34px;font-size:21px}}
+@media (max-width:700px) and (orientation:portrait){.cover:has(.ranks) .toto.side{height:14vh}.cover:has(.ranks){justify-content:safe center;gap:10px}.cover:has(.ranks) .step{padding:10px;gap:4px;font-size:16px}.cover:has(.ranks) .step>div{height:76px}.cover:has(.ranks) .step .obj{font-size:60px}.ranks li{font-size:14px;padding:4px 10px}}
+@media (max-height:560px) and (max-width:780px){.ranks{font-size:12.5px}.ranks ul{gap:5px}.ranks li{padding:3px 7px}.step{font-size:14.5px}.step>div{gap:4px}.step .pic.s{height:28px}.step .card{width:38px;height:44px;font-size:19px}.step>div>span[style]{font-size:16px!important}}
+
 /* 새 게임 */
 #fresh{margin-right:0}
 @media (max-width:1100px){header{gap:9px}.back{padding:10px 14px}}
@@ -568,6 +580,7 @@ function howto(){
     <div class="step"><div>${pic('star')}${pic('gem')}</div>맞히면 별! 한 번에 맞히면 보석도!</div>
     <div class="step"><div>${pic('star','pic s')}<span style="font-size:24px;white-space:nowrap">4개 →</span><span class="card on">52</span></div>별 4개를 모으면 숫자 카드를 받아요.</div>
     <div class="step"><div>${pic('key')}</div>카드 3장을 모아 문을 열어요!</div></div>
+    <div class="ranks"><b>${pic('gem')} 보석을 모으면 어떤 마법사가 될까요?</b><ul>${RANKS.map(([n,e,t],i)=>`<li${i===RANKS.length-1?' class="king"':''}>${e} ${t} <em>${n?n+'개부터':'시작'}</em></li>`).join('')}</ul></div>
     <button class="big" id="play">탐험 시작!</button>`,'','point');
   $('play').onclick=entrance;
 }
@@ -600,7 +613,7 @@ function enterRoom(i){
 }
 const solved=()=>G.done.filter(Boolean).length;
 /* 보석: 한 번도 틀리지 않고 맞힌 문제마다 하나. 두 방의 것을 합쳐 엔딩 칭호를 정한다 */
-const RANKS=[[0,'🌱','새싹 마법사'],[10,'✨','반짝 마법사'],[18,'🌟','별빛 마법사'],[24,'👑','전설의 대마법사']];
+const RANKS=[[0,'🌱','새싹 마법사'],[10,'✨','반짝 마법사'],[18,'🌟','별빛 마법사'],[22,'👑','전설의 대마법사']];
 const gemCount=()=>G.rooms.reduce((s,r)=>s+r.gems.filter(Boolean).length,0);
 const nextRank=n=>RANKS.find(r=>r[0]>n);
 /* 앞으로 더 얻을 수 있는 보석: 아직 틀리지 않은 남은 문제 수 */
@@ -759,7 +772,7 @@ function toStart(){leave();G=P=null;hush();$('game').hidden=$('pass').hidden=tru
 
 /* ---------- 토토의 말과 움직임 ---------- */
 let sayT;
-const TIPS=['물음표를 누르면 문제가 나와요!','어려우면 힌트를 눌러도 돼요.','둘이 같이 생각하면 더 쉬워요!','천천히 해도 괜찮아요.','별 4개를 모으면 숫자 카드가 나와요!','한 번에 맞히면 보석도 받아요!','보석을 많이 모으면 멋진 마법사가 돼요!'];
+const TIPS=['물음표를 누르면 문제가 나와요!','어려우면 힌트를 눌러도 돼요.','둘이 같이 생각하면 더 쉬워요!','천천히 해도 괜찮아요.','별 4개를 모으면 숫자 카드가 나와요!','한 번에 맞히면 보석도 받아요!',`보석 ${RANKS.at(-1)[0]}개를 모으면 ${RANKS.at(-1)[2]}!`];
 function hush(){clearTimeout(sayT);$('say').hidden=true;$('say').classList.remove('bye')}
 /* 장면이 바뀔 때, 보이던 토토의 복사본이 제자리에서 스르르 사라진다 */
 function leave(){
@@ -776,7 +789,7 @@ function hop(id){const e=$(id);e.classList.remove('hop');void e.offsetWidth;e.cl
 function say(t){hush();$('say').textContent=t;$('say').hidden=false;hop('helper');sayT=setTimeout(()=>{$('say').classList.add('bye');sayT=setTimeout(hush,350)},3600)}
 function ending(){
   const [a,b]=G.names.map(esc),g=gemCount(),rank=RANKS.findLast(r=>r[0]<=g),nx=nextRank(g),best=!nx,d=G.day||(G.day=new Date());
-  const note=best?`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일, 보석 24개를 모두 모았어요!`:`보석 ${g}개를 모았어요. ${nx[0]-g}개 더 모으면 ${nx[2]}!`;
+  const note=best?`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일, 보석 ${g}개를 모았어요!`:`보석 ${g}개를 모았어요. ${nx[0]-g}개 더 모으면 ${nx[2]}!`;
   cover(`<div class="top"><h1>탈출 성공!</h1><p class="duo">${FACE[1]} ${b} 🤝 ${a} ${FACE[0]}</p></div>
     <div class="top"><p class="rank${best?' best':''}"><b>${rank[1]} ${rank[2]}</b>${pic('gem')} ${note}</p><div class="row"><button class="big" id="look">모은 별 보기</button><button class="big" id="again">새 게임</button></div></div>`,'cover-ending','jump','goal');
 confetti(best?160:90);if(best)tone([523,659,784,1047,1319,1568]);
