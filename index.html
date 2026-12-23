@@ -37,6 +37,7 @@ svg{display:block}
 .top{display:flex;flex-direction:column;align-items:center;gap:clamp(6px,1.4vh,14px)}
 .ribbon{background:#fff8eaf2;color:var(--ink);border-radius:99px;padding:8px 26px;font-size:clamp(17px,2.2vw,27px)!important}
 .join{align-self:flex-end;display:flex;flex-direction:column;align-items:center;gap:clamp(12px,2.4vh,22px);width:56%}
+.join .ask{background:var(--ink);color:#fff;border-radius:99px;padding:6px 24px;font-size:clamp(17px,2vw,25px)}
 .scenic .players{gap:16px;flex-wrap:nowrap}.scenic .players label{padding:12px 16px 14px;border-radius:26px;box-shadow:0 6px 18px #2a1b4a55}
 .scenic .players span{font-size:clamp(42px,6vw,68px)}.scenic .players input{width:clamp(110px,16vw,180px);padding:8px}
 .duo{display:flex;align-items:center;gap:14px;background:#fff8eaf2;color:var(--ink);border-radius:99px;padding:8px 30px;font-size:clamp(24px,3.4vw,42px)!important}
@@ -132,7 +133,8 @@ header h2{font-size:clamp(18px,2.2vw,28px);white-space:nowrap}
 }
 @media (max-width:900px){.count{display:none}.card,.icon{width:48px;height:48px;font-size:21px}}
 @media (max-height:660px){.vis .clock{max-height:30vh}}
-@media (max-height:560px){.owl{min-height:0;padding:6px 14px}.owl>span{font-size:34px}.ch{min-height:66px}.panel{border-top-width:8px}}
+@media (max-height:560px){.owl{min-height:0;padding:6px 14px}.owl>span{font-size:34px}.ch{min-height:66px}.panel{border-top-width:8px}
+  .join{gap:8px}.join .ask{padding:3px 18px;font-size:16px}.scenic .players label{padding:6px 14px 8px;gap:4px}.scenic .players span{font-size:40px}.scenic .players input{padding:5px}.join .big{padding-top:8px;padding-bottom:8px}}
 @keyframes bob{50%{transform:translateY(-5px) rotate(2deg)}}
 @keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.25)}}
 @keyframes rise{from{transform:translateY(30px);opacity:0}}
@@ -150,6 +152,7 @@ header h2{font-size:clamp(18px,2.2vw,28px);white-space:nowrap}
     <p class="ribbon">마법학교의 문이 잠겼어요! 둘이 힘을 모아 탈출해요.</p>
   </div>
   <div class="join">
+    <p class="ask">두 친구의 이름을 입력하세요</p>
     <div class="players">
       <label style="--c:var(--p1)"><span id="f1"></span><input id="n1" maxlength="6" placeholder="곰" aria-label="첫 번째 친구 이름" autocomplete="off"></label>
       <label style="--c:var(--p2)"><span id="f2"></span><input id="n2" maxlength="6" placeholder="여우" aria-label="두 번째 친구 이름" autocomplete="off"></label>
